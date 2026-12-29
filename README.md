@@ -9,7 +9,8 @@ A CI/CD pipeline with an automatic build failure analyzer.
 - [x] Python failure analyzer and PostgreSQL
 - [x] Rocky Linux build and tests
 - [x] Bash scripts for setup, health checks and rollback
-- [ ] AWS EC2 deployment and email alerts
+- [x] Email alerts with the cause and a suggested fix
+- [ ] AWS EC2 deployment
 
 ## Start Jenkins
 
@@ -39,6 +40,9 @@ docker compose up -d --build analyzer
 docker compose logs analyzer                          # what it found
 docker compose run --rm analyzer python database.py   # the failure history
 ```
+
+For an email about each failure, set `EMAIL_USER` and `EMAIL_PASSWORD` in `.env`, start the
+analyzer again and test it with `docker compose run --rm analyzer python alert.py`.
 
 Run the analyzer's tests with `python -m unittest discover -s analyzer`.
 

@@ -4,12 +4,14 @@ It keeps running, and checks for new failures every 30 seconds.
 """
 import json
 import os
+import smtplib
 import sys
 import time
 import urllib.parse
 
 import psycopg
 
+import alert
 import database
 from analyze import analyze
 from jenkins_api import get, get_build, load_env
@@ -34,6 +36,18 @@ def check_once(url, user, token, job):
         if result.failed:  # False if Jenkins is still writing the end of the log
             database.save(job, number, started, result)
             print(f"Build {number} failed in {result.stage or 'setup'}: {result.category}")
+            send_alert(job, number, result)
+
+
+def send_alert(job, number, result):
+    """An email problem must never stop the analyzer, so it is only reported."""
+    if not alert.is_configured():
+        return
+    try:
+        alert.send(job, number, result)
+        print(f"Email sent for build {number}")
+    except (OSError, smtplib.SMTPException) as error:
+        print(f"Could not send the email for build {number}: {error}")
 
 
 def main():

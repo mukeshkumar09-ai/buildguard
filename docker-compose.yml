@@ -49,6 +49,10 @@ services:
       JENKINS_URL: http://jenkins:8080
       JENKINS_USER: ${JENKINS_USER:-}
       JENKINS_TOKEN: ${JENKINS_TOKEN:-}
+      JENKINS_PUBLIC_URL: ${JENKINS_PUBLIC_URL:-http://localhost:8082}
+      EMAIL_USER: ${EMAIL_USER:-}
+      EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
+      EMAIL_TO: ${EMAIL_TO:-}
       PGHOST: db
       PGUSER: buildguard
       PGDATABASE: buildguard
