@@ -1,0 +1,228 @@
+Started by an SCM change
+Obtained Jenkinsfile from git https://github.com/mukeshkumar09-ai/buildguard.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/buildguard
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/buildguard/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/mukeshkumar09-ai/buildguard.git # timeout=10
+Fetching upstream changes from https://github.com/mukeshkumar09-ai/buildguard.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/mukeshkumar09-ai/buildguard.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 4e2268b771dfff82ac7cb555eac2e8a8d51ebd49 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 4e2268b771dfff82ac7cb555eac2e8a8d51ebd49 # timeout=10
+Commit message: "Break a test on purpose"
+ > git rev-list --no-walk 995195a942648e7dba1f44ca5e4447177953a482 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 20 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Compile)
+[Pipeline] sh
++ docker build --progress=plain -f docker/Dockerfile.ubuntu --target build .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.ubuntu
+#1 transferring dockerfile: 843B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 2.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 65B 0.0s done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [build 1/5] FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#5 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#5 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 0.2s done
+#5 DONE 0.3s
+
+#4 [internal] load build context
+#4 transferring context: 1.32kB 0.1s done
+#4 DONE 0.2s
+
+#6 [build 2/5] RUN apt-get update     && apt-get install -y --no-install-recommends g++ make cmake     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [build 3/5] WORKDIR /src
+#7 CACHED
+
+#8 [build 4/5] COPY app/ .
+#8 DONE 0.3s
+
+#9 [build 5/5] RUN cmake -S . -B build && cmake --build build
+#9 5.568 -- The CXX compiler identification is GNU 13.3.0
+#9 5.744 -- Detecting CXX compiler ABI info
+#9 6.783 -- Detecting CXX compiler ABI info - done
+#9 6.851 -- Check for working CXX compiler: /usr/bin/c++ - skipped
+#9 6.862 -- Detecting CXX compile features
+#9 6.873 -- Detecting CXX compile features - done
+#9 6.894 -- Configuring done (2.2s)
+#9 6.973 -- Generating done (0.1s)
+#9 6.984 -- Build files have been written to: /src/build
+#9 7.258 [ 16%] Building CXX object CMakeFiles/router.dir/src/router.cpp.o
+#9 9.466 [ 33%] Linking CXX static library librouter.a
+#9 9.546 [ 33%] Built target router
+#9 9.627 [ 50%] Building CXX object CMakeFiles/service.dir/src/main.cpp.o
+#9 11.46 [ 66%] Linking CXX executable service
+#9 11.74 [ 66%] Built target service
+#9 11.80 [ 83%] Building CXX object CMakeFiles/router_tests.dir/tests/test_router.cpp.o
+#9 13.40 [100%] Linking CXX executable router_tests
+#9 13.61 [100%] Built target router_tests
+#9 DONE 13.7s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 0.6s done
+#10 exporting manifest sha256:ba8c979322434a441f119d296fc06aa8fb9f256e7dd453a4deaa21276b43bd70 0.0s done
+#10 exporting config sha256:82819137378088f1e4839fa95909e5ca376b9ae0203e8dcd1d4b5556d67c592f 0.0s done
+#10 exporting attestation manifest sha256:332f22de4b96c37fc89db19d6a655cfc47ed8f9caa1e99d0a4bc33201fb567af
+#10 exporting attestation manifest sha256:332f22de4b96c37fc89db19d6a655cfc47ed8f9caa1e99d0a4bc33201fb567af 0.0s done
+#10 exporting manifest list sha256:392e727e34a2aa3613d921ed3c4b57c3c28fb86299894b61863b967a2fd63e1c 0.0s done
+#10 naming to moby-dangling@sha256:392e727e34a2aa3613d921ed3c4b57c3c28fb86299894b61863b967a2fd63e1c done
+#10 unpacking to moby-dangling@sha256:392e727e34a2aa3613d921ed3c4b57c3c28fb86299894b61863b967a2fd63e1c
+#10 unpacking to moby-dangling@sha256:392e727e34a2aa3613d921ed3c4b57c3c28fb86299894b61863b967a2fd63e1c 0.2s done
+#10 DONE 1.1s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
++ docker build --progress=plain -f docker/Dockerfile.ubuntu --target test .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.ubuntu
+#1 transferring dockerfile: 843B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 65B 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [build 1/5] FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#5 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 274B done
+#4 DONE 0.0s
+
+#6 [build 2/5] RUN apt-get update     && apt-get install -y --no-install-recommends g++ make cmake     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [build 3/5] WORKDIR /src
+#7 CACHED
+
+#8 [build 4/5] COPY app/ .
+#8 CACHED
+
+#9 [build 5/5] RUN cmake -S . -B build && cmake --build build
+#9 CACHED
+
+#10 [test 1/1] RUN ctest --test-dir build --output-on-failure
+#10 0.765 Internal ctest changing into directory: /src/build
+#10 0.779 Test project /src/build
+#10 0.800     Start 1: router_tests
+#10 0.826 1/1 Test #1: router_tests .....................***Failed    0.02 sec
+#10 0.826 PASS: /health
+#10 0.826 PASS: /version
+#10 0.826 FAIL: /add?a=2&b=3 expected 200 {"result":6} but got 200 {"result":5}
+#10 0.826 PASS: /add?a=-4&b=1
+#10 0.826 PASS: /add?a=hello
+#10 0.826 PASS: /unknown
+#10 0.826 1 test(s) failed
+#10 0.826 
+#10 0.833 
+#10 0.833 0% tests passed, 1 tests failed out of 1
+#10 0.835 Errors while running CTest
+#10 0.867 
+#10 0.867 Total Test time (real) =   0.05 sec
+#10 0.867 
+#10 0.867 The following tests FAILED:
+#10 0.867 	  1 - router_tests (Failed)
+#10 ERROR: process "/bin/sh -c ctest --test-dir build --output-on-failure" did not complete successfully: exit code: 8
+------
+ > [test 1/1] RUN ctest --test-dir build --output-on-failure:
+0.826 1 test(s) failed
+0.826 
+0.833 
+0.833 0% tests passed, 1 tests failed out of 1
+0.835 Errors while running CTest
+0.867 
+0.867 Total Test time (real) =   0.05 sec
+0.867 
+0.867 The following tests FAILED:
+0.867 	  1 - router_tests (Failed)
+------
+Dockerfile.ubuntu:12
+--------------------
+  10 |     # Stage 2: run the tests. The image build stops here if a test fails.
+  11 |     FROM build AS test
+  12 | >>> RUN ctest --test-dir build --output-on-failure
+  13 |     
+  14 |     # Stage 3: a small final image with only the program, no compiler.
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c ctest --test-dir build --output-on-failure" did not complete successfully: exit code: 8
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package)
+Stage "Package" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+Stage "Deploy" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Health check)
+Stage "Health check" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+BuildGuard: build failed
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
