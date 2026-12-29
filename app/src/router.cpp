@@ -9,7 +9,7 @@ Response handle_request(const std::string& path) {
     }
 
     if (path == "/version") {
-        return {200, "{\"version\":\"1.0.0\"}"};
+        return {200, "{\"version\":\"1.1.0\"}"};
     }
 
     // Example: /add?a=2&b=3
