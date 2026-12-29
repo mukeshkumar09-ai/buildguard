@@ -1,0 +1,10 @@
+# Checks that the code also builds on a RHEL-compatible system.
+# It only compiles and tests. The deployed image comes from Dockerfile.ubuntu.
+FROM rockylinux/rockylinux:9 AS build
+RUN dnf install -y gcc-c++ make cmake && dnf clean all
+WORKDIR /src
+COPY app/ .
+RUN cmake -S . -B build && cmake --build build
+
+FROM build AS test
+RUN ctest --test-dir build --output-on-failure

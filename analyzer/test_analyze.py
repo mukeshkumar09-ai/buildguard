@@ -43,6 +43,13 @@ class Rules(unittest.TestCase):
     def test_dependency(self):
         self.check("E: Unable to locate package cmakee", "dependency")
 
+    def test_dependency_on_rocky(self):
+        self.check("No match for argument: cmakee", "dependency", stage="Compile on Rocky")
+
+    def test_network_on_rocky(self):
+        self.check("Error: Failed to download metadata for repo 'baseos'", "network",
+                   stage="Compile on Rocky")
+
     def test_missing_header(self):
         self.check("a.cpp:1:10: fatal error: foo.h: No such file or directory", "dependency")
 

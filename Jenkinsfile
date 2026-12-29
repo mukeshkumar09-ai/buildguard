@@ -16,6 +16,7 @@ pipeline {
     environment {
         IMAGE = "buildguard-app:${env.BUILD_NUMBER}"
         BUILD = 'docker build --progress=plain -f docker/Dockerfile.ubuntu'
+        BUILD_ROCKY = 'docker build --progress=plain -f docker/Dockerfile.rocky'
     }
 
     stages {
@@ -28,6 +29,20 @@ pipeline {
         stage('Test') {
             steps {
                 sh '$BUILD --target test .'
+            }
+        }
+
+        // One after the other, not in parallel, so the logs do not get mixed
+        // and the analyzer can tell which stage failed.
+        stage('Compile on Rocky') {
+            steps {
+                sh '$BUILD_ROCKY --target build .'
+            }
+        }
+
+        stage('Test on Rocky') {
+            steps {
+                sh '$BUILD_ROCKY --target test .'
             }
         }
 

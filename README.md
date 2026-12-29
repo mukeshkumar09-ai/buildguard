@@ -7,7 +7,7 @@ A CI/CD pipeline with an automatic build failure analyzer.
 - [x] C++ service, tests and Ubuntu Docker build
 - [x] Jenkins pipeline: compile, test, package, deploy, health check
 - [x] Python failure analyzer and PostgreSQL
-- [ ] Rocky Linux build
+- [x] Rocky Linux build and tests
 - [ ] Bash scripts for setup, health checks and rollback
 - [ ] AWS EC2 deployment and email alerts
 

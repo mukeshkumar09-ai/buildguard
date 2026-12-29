@@ -19,10 +19,12 @@ RULES = [
     ("network",
      r"temporary failure (in name resolution|resolving)|could not resolve|"
      r"connection (timed out|refused|reset)|network is unreachable|"
-     r"i/o timeout|tls handshake timeout|no such host|failed to fetch",
+     r"i/o timeout|tls handshake timeout|no such host|failed to fetch|"
+     r"failed to download metadata",
      "Check the internet connection, DNS and proxy, then run the build again."),
     ("dependency",
      r"unable to locate package|has no installation candidate|"
+     r"no match for argument|unable to find a match|"
      r"version '.+' for '.+' was not found|"
      r"fatal error: .+: no such file or directory|"
      r"could not find a package configuration file|cannot find -l",
