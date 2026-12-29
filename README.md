@@ -2,7 +2,7 @@
 
 A CI/CD pipeline with an automatic build failure analyzer.
 
-**Status:** in progress
+**Status:** complete
 
 - [x] C++ service, tests and Ubuntu Docker build
 - [x] Jenkins pipeline: compile, test, package, deploy
@@ -10,7 +10,7 @@ A CI/CD pipeline with an automatic build failure analyzer.
 - [x] Rocky Linux build and tests
 - [x] Bash scripts for setup, health checks and rollback
 - [x] Email alerts with the cause and a suggested fix
-- [ ] AWS EC2 deployment
+- [x] AWS EC2 deployment
 
 ## Start Jenkins
 
