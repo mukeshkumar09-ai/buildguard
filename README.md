@@ -5,10 +5,10 @@ A CI/CD pipeline with an automatic build failure analyzer.
 **Status:** in progress
 
 - [x] C++ service, tests and Ubuntu Docker build
-- [x] Jenkins pipeline: compile, test, package, deploy, health check
+- [x] Jenkins pipeline: compile, test, package, deploy
 - [x] Python failure analyzer and PostgreSQL
 - [x] Rocky Linux build and tests
-- [ ] Bash scripts for setup, health checks and rollback
+- [x] Bash scripts for setup, health checks and rollback
 - [ ] AWS EC2 deployment and email alerts
 
 ## Start Jenkins
@@ -41,6 +41,21 @@ docker compose run --rm analyzer python database.py   # the failure history
 ```
 
 Run the analyzer's tests with `python -m unittest discover -s analyzer`.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `scripts/setup.sh` | Prepares a new Ubuntu server and starts BuildGuard |
+| `scripts/deploy.sh IMAGE` | Starts a version, checks its health and rolls back if it is bad |
+| `scripts/rollback.sh` | Goes back to the last version that worked |
+| `scripts/health_check.sh` | Checks disk, memory, DNS, containers, ports and the service |
+
+On Windows, run them inside the Jenkins container, for example:
+
+```bash
+docker exec -w /var/jenkins_home/workspace/buildguard buildguard-jenkins bash scripts/health_check.sh
+```
 
 ## The service
 

@@ -52,29 +52,10 @@ pipeline {
             }
         }
 
+        // Also checks the service's health, and rolls back if it is not healthy.
         stage('Deploy') {
             steps {
-                sh '''
-                    docker rm -f buildguard 2>/dev/null || true
-                    docker run -d --name buildguard --network buildguard \
-                        -p 127.0.0.1:8081:8080 $IMAGE
-                '''
-            }
-        }
-
-        stage('Health check') {
-            steps {
-                sh '''
-                    for attempt in 1 2 3 4 5; do
-                        if curl -fsS http://buildguard:8080/health; then
-                            exit 0
-                        fi
-                        sleep 2
-                    done
-                    echo "Service did not become healthy"
-                    docker logs buildguard
-                    exit 1
-                '''
+                sh 'bash scripts/deploy.sh "$IMAGE"'
             }
         }
     }
