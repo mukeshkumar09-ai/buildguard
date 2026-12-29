@@ -1,0 +1,24 @@
+# Stage 1: compile the code.
+FROM ubuntu:24.04 AS build
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends g++ make cmake \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY app/ .
+RUN cmake -S . -B build && cmake --build build
+
+# Stage 2: run the tests. The image build stops here if a test fails.
+FROM build AS test
+RUN ctest --test-dir build --output-on-failure
+
+# Stage 3: a small final image with only the program, no compiler.
+FROM ubuntu:24.04
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libstdc++6 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system appuser
+# Copying from "test" means untested code can never reach this image.
+COPY --from=test /src/build/service /usr/local/bin/service
+USER appuser
+EXPOSE 8080
+CMD ["service"]

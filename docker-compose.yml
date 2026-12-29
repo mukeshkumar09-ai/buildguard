@@ -1,0 +1,30 @@
+name: buildguard
+
+services:
+  jenkins:
+    build: ./jenkins
+    container_name: buildguard-jenkins
+    restart: unless-stopped
+    ports:
+      # 127.0.0.1 means only this computer can open Jenkins.
+      - "127.0.0.1:8082:8080"
+    environment:
+      JAVA_OPTS: "-Xmx1g"
+    volumes:
+      # Jobs and settings are kept here, even if the container is deleted.
+      - jenkins_home:/var/jenkins_home
+      # Lets Jenkins use Docker. This gives it full control of Docker,
+      # so never open this Jenkins to the internet.
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      # The group that owns the Docker socket. 0 is right for Docker Desktop.
+      - "${DOCKER_GID:-0}"
+    networks:
+      - buildguard
+
+networks:
+  buildguard:
+    name: buildguard
+
+volumes:
+  jenkins_home:

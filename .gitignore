@@ -1,0 +1,7 @@
+build/
+__pycache__/
+.venv/
+
+# Secrets must never be pushed to GitHub
+.env
+*.pem

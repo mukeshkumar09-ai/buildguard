@@ -1,0 +1,2 @@
+# Keep Linux line endings, even when editing on Windows.
+* text=auto eol=lf
