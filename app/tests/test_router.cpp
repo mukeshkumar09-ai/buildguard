@@ -20,7 +20,7 @@ void check(const std::string& path, int status, const std::string& body) {
 int main() {
     check("/health", 200, "{\"status\":\"ok\"}");
     check("/version", 200, "{\"version\":\"1.0.0\"}");
-    check("/add?a=2&b=3", 200, "{\"result\":6}");
+    check("/add?a=2&b=3", 200, "{\"result\":5}");
     check("/add?a=-4&b=1", 200, "{\"result\":-3}");
     check("/add?a=hello", 400, "{\"error\":\"use /add?a=2&b=3\"}");
     check("/unknown", 404, "{\"error\":\"not found\"}");
