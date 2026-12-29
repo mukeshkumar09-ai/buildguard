@@ -103,6 +103,18 @@ def analyze(log):
     return Result(True, stage, "unknown", UNKNOWN_FIX, last_errors)
 
 
+def print_result(result):
+    if not result.failed:
+        print("This build did not fail.")
+        return
+    print(f"Failed stage : {result.stage or 'before the first stage'}")
+    print(f"Cause        : {result.category}")
+    print("Evidence     :")
+    for line in result.evidence:
+        print(f"  - {line}")
+    print(f"Suggested fix: {result.suggestion}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Explain a failed Jenkins build.")
     parser.add_argument("logfile")
@@ -114,15 +126,8 @@ def main():
 
     if args.json:
         print(json.dumps(asdict(result), indent=2))
-    elif not result.failed:
-        print("This build did not fail.")
     else:
-        print(f"Failed stage : {result.stage or 'before the first stage'}")
-        print(f"Cause        : {result.category}")
-        print("Evidence     :")
-        for line in result.evidence:
-            print(f"  - {line}")
-        print(f"Suggested fix: {result.suggestion}")
+        print_result(result)
 
 
 if __name__ == "__main__":

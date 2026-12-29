@@ -22,9 +22,47 @@ services:
     networks:
       - buildguard
 
+  db:
+    image: postgres:17-alpine
+    container_name: buildguard-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: buildguard
+      POSTGRES_DB: buildguard
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buildguard"]
+      interval: 5s
+      retries: 10
+    networks:
+      - buildguard
+
+  # Keeps running and analyzes every build that fails.
+  analyzer:
+    build: ./analyzer
+    container_name: buildguard-analyzer
+    restart: unless-stopped
+    environment:
+      # Inside Docker, containers reach each other by service name.
+      JENKINS_URL: http://jenkins:8080
+      JENKINS_USER: ${JENKINS_USER:-}
+      JENKINS_TOKEN: ${JENKINS_TOKEN:-}
+      PGHOST: db
+      PGUSER: buildguard
+      PGDATABASE: buildguard
+      PGPASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - buildguard
+
 networks:
   buildguard:
     name: buildguard
 
 volumes:
   jenkins_home:
+  db_data:

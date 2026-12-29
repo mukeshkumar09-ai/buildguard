@@ -6,17 +6,17 @@ A CI/CD pipeline with an automatic build failure analyzer.
 
 - [x] C++ service, tests and Ubuntu Docker build
 - [x] Jenkins pipeline: compile, test, package, deploy, health check
-- [ ] Python failure analyzer and PostgreSQL
+- [x] Python failure analyzer and PostgreSQL
 - [ ] Rocky Linux build
 - [ ] Bash scripts for setup, health checks and rollback
 - [ ] AWS EC2 deployment and email alerts
 
 ## Start Jenkins
 
-Run this from the `buildguard` folder:
+Copy `.env.example` to `.env` and set `DB_PASSWORD`. Then run this from the `buildguard` folder:
 
 ```bash
-docker compose up -d --build
+docker compose up -d --build jenkins
 ```
 
 Open http://localhost:8082. Get the first-time password with:
@@ -27,6 +27,20 @@ docker exec buildguard-jenkins cat /var/jenkins_home/secrets/initialAdminPasswor
 
 Create a **Pipeline** job, choose **Pipeline script from SCM**, then **Git**, and
 enter this repository's URL with branch `*/main`.
+
+## Explain failed builds
+
+Create an API token in Jenkins (person icon, then **Security**) and add it to `.env`.
+Then start the analyzer. It checks Jenkins every 30 seconds and stores the cause of
+every failed build in PostgreSQL.
+
+```bash
+docker compose up -d --build analyzer
+docker compose logs analyzer                          # what it found
+docker compose run --rm analyzer python database.py   # the failure history
+```
+
+Run the analyzer's tests with `python -m unittest discover -s analyzer`.
 
 ## The service
 
